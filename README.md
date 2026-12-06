@@ -2,11 +2,7 @@
   <img src="./assets/hero.svg" alt="Sameer Alam — Infrastructure Reliability & Security Engineer" width="100%" />
 </p>
 
-## Sameer Alam
-
-**Infrastructure Reliability & Security Engineer** · 8 years
-
-I build tools that detect, diagnose, and safely fix production failures across Kubernetes clusters and Linux fleets.
+**8 years** keeping production healthy. I build tools that detect, diagnose, and safely fix production failures across Kubernetes clusters and Linux fleets.
 
 [Portfolio](https://sameeralam3127.github.io/) · [Compute Central](https://computecentral.in/) ·  [Linux Vitals](https://sameeralam3127.github.io/linux-vitals/) · [IPMG](https://sameeralam3127.github.io/ipmg/)
 <!-- TODO: LinkedIn URL — add " · [LinkedIn](https://www.linkedin.com/in/<handle>/)" to the line above -->

@@ -1,130 +1,203 @@
 <svg width="1280" height="420" viewBox="0 0 1280 420" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
   <title id="title">Sameer Alam — Infrastructure Reliability &amp; Security Engineer</title>
-  <desc id="desc">Animated banner for Sameer Alam, Infrastructure Reliability and Security Engineer, showing a terminal, pipeline stages, and a live metric line over a dark slate background.</desc>
+  <desc id="desc">Animated banner: an on-call terminal runs a looping incident (alert, diagnose, dry-run, apply, resolved) while a fleet of nodes shows one failing node being healed, with the tagline Detect. Diagnose. Fix it safely.</desc>
 
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="420" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#0B1120"/>
-      <stop offset="0.5" stop-color="#0E2438"/>
-      <stop offset="1" stop-color="#0C332C"/>
+      <stop stop-color="#070B16"/>
+      <stop offset="0.55" stop-color="#0C1F33"/>
+      <stop offset="1" stop-color="#0A2E28"/>
     </linearGradient>
-    <radialGradient id="glowTeal" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1060 60) scale(420)">
-      <stop stop-color="#2DD4BF" stop-opacity="0.14"/>
+    <radialGradient id="glowTeal" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1000 40) scale(460)">
+      <stop stop-color="#2DD4BF" stop-opacity="0.16"/>
       <stop offset="1" stop-color="#2DD4BF" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="glowAmber" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(220 400) scale(380)">
+    <radialGradient id="glowAmber" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(180 420) scale(360)">
       <stop stop-color="#F59E0B" stop-opacity="0.10"/>
       <stop offset="1" stop-color="#F59E0B" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="chip" x1="0" y1="0" x2="230" y2="0" gradientUnits="userSpaceOnUse">
+    <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#5EEAD4" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#5EEAD4" stop-opacity="0.07"/>
+      <stop offset="1" stop-color="#5EEAD4" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="72" y1="0" x2="380" y2="0" gradientUnits="userSpaceOnUse">
       <stop stop-color="#5EEAD4"/>
-      <stop offset="1" stop-color="#34D399"/>
+      <stop offset="0.6" stop-color="#34D399"/>
+      <stop offset="1" stop-color="#FBBF24"/>
     </linearGradient>
-    <linearGradient id="card" x1="720" y1="60" x2="1200" y2="360" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#0F172A" stop-opacity="0.97"/>
-      <stop offset="1" stop-color="#0F2E2A" stop-opacity="0.95"/>
+    <linearGradient id="card" x1="700" y1="48" x2="1208" y2="372" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B1222" stop-opacity="0.96"/>
+      <stop offset="1" stop-color="#0D2A27" stop-opacity="0.94"/>
     </linearGradient>
-    <linearGradient id="spark" x1="0" y1="0" x2="414" y2="0" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#5EEAD4"/>
-      <stop offset="1" stop-color="#38BDF8"/>
-    </linearGradient>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M40 0H0V40" stroke="#FFFFFF" stroke-opacity="0.04" stroke-width="1"/>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" stroke="#FFFFFF" stroke-opacity="0.035" stroke-width="1"/>
     </pattern>
+    <clipPath id="frame"><rect width="1280" height="420" rx="24"/></clipPath>
+    <clipPath id="ekgClip"><rect x="732" y="340" width="444" height="22"/></clipPath>
+    <clipPath id="typeClip"><rect class="type" x="60" y="110" width="620" height="130"/></clipPath>
     <style>
       .sans { font-family: 'Segoe UI', Ubuntu, Helvetica, Arial, sans-serif; }
       .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
-      .pulse { animation: pulse 2.4s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
-      @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
-      .flow { stroke-dasharray: 6 8; animation: flow 1.6s linear infinite; }
-      @keyframes flow { to { stroke-dashoffset: -28; } }
-      .draw { animation: draw 3.2s ease-out; }
-      @keyframes draw { from { stroke-dasharray: 520; stroke-dashoffset: 520; } to { stroke-dasharray: 520; stroke-dashoffset: 0; } }
-      .cursor { animation: blink 1.1s steps(1) infinite; }
-      @keyframes blink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
-      .rise { animation: rise 0.7s ease-out backwards; }
-      .d1 { animation-delay: 0.15s; } .d2 { animation-delay: 0.35s; } .d3 { animation-delay: 0.55s; } .d4 { animation-delay: 0.75s; }
-      @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+      .pulse { animation: pulse 2s ease-in-out infinite; }
+      @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+      .flow { stroke-dasharray: 4 5; animation: flow 1s linear infinite; }
+      @keyframes flow { to { stroke-dashoffset: -18; } }
+      .cursor { animation: blink 1s steps(1) infinite; }
+      @keyframes blink { 50% { opacity: 0; } }
+      .sweep { animation: sweep 9s linear infinite; }
+      @keyframes sweep { from { transform: translateX(-420px); } to { transform: translateX(1700px); } }
+      .type { animation: type 2.2s steps(34) both; }
+      @keyframes type { from { width: 0; } to { width: 620px; } }
+      .rise { animation: rise 0.8s ease-out backwards; }
+      .d1 { animation-delay: 0.2s; } .d2 { animation-delay: 0.5s; } .d3 { animation-delay: 0.8s; }
+      @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+      .word { animation: word 12s ease-in-out infinite backwards; }
+      @keyframes word { 0% { opacity: 0; transform: translateY(10px); } 3%,22% { opacity: 1; transform: none; } 25%,100% { opacity: 0; transform: translateY(-10px); } }
+      .node { animation: node 3.2s ease-in-out infinite; }
+      @keyframes node { 0%,100% { fill-opacity: 0.85; } 50% { fill-opacity: 0.35; } }
+      .bad { animation: bad 12s linear infinite; }
+      @keyframes bad { 0%,11% { fill: #34D399; } 12%,41% { fill: #F87171; } 42%,69% { fill: #FBBF24; } 70%,100% { fill: #34D399; } }
+      .ring { animation: ring 12s ease-out infinite; opacity: 0; }
+      @keyframes ring { 0%,11% { opacity: 0; } 13%,55% { opacity: 1; } 58%,100% { opacity: 0; } }
+      .ekg { animation: ekg 4s linear infinite; }
+      @keyframes ekg { to { transform: translateX(-222px); } }
+      @keyframes l0 { 0%,2% { opacity:0; transform:translateX(-6px); } 5%,92% { opacity:1; transform:none; } 97%,100% { opacity:0; } }
+      .l0 { animation: l0 12s ease-out infinite; }
+      @keyframes l1 { 0%,12% { opacity:0; transform:translateX(-6px); } 15%,92% { opacity:1; transform:none; } 97%,100% { opacity:0; } }
+      .l1 { animation: l1 12s ease-out infinite; }
+      @keyframes l2 { 0%,28% { opacity:0; transform:translateX(-6px); } 31%,92% { opacity:1; transform:none; } 97%,100% { opacity:0; } }
+      .l2 { animation: l2 12s ease-out infinite; }
+      @keyframes l3 { 0%,42% { opacity:0; transform:translateX(-6px); } 45%,92% { opacity:1; transform:none; } 97%,100% { opacity:0; } }
+      .l3 { animation: l3 12s ease-out infinite; }
+      @keyframes l4 { 0%,56% { opacity:0; transform:translateX(-6px); } 59%,92% { opacity:1; transform:none; } 97%,100% { opacity:0; } }
+      .l4 { animation: l4 12s ease-out infinite; }
+      @keyframes l5 { 0%,70% { opacity:0; transform:translateX(-6px); } 73%,92% { opacity:1; transform:none; } 97%,100% { opacity:0; } }
+      .l5 { animation: l5 12s ease-out infinite; }
+      @keyframes s0 { 0%,12% { opacity:0; } 14%,27% { opacity:1; } 29%,100% { opacity:0; } }
+      .s0 { animation: s0 12s ease-in-out infinite; opacity:0; }
+      @keyframes s1 { 0%,28% { opacity:0; } 30%,41% { opacity:1; } 43%,100% { opacity:0; } }
+      .s1 { animation: s1 12s ease-in-out infinite; opacity:0; }
+      @keyframes s2 { 0%,42% { opacity:0; } 44%,69% { opacity:1; } 71%,100% { opacity:0; } }
+      .s2 { animation: s2 12s ease-in-out infinite; opacity:0; }
+      @keyframes s3 { 0%,70% { opacity:0; } 72%,93% { opacity:1; } 95%,100% { opacity:0; } }
+      .s3 { animation: s3 12s ease-in-out infinite; opacity:0; }
       @media (prefers-reduced-motion: reduce) {
-        .pulse, .flow, .cursor, .draw, .rise { animation: none; }
+        * { animation: none !important; }
       }
     </style>
   </defs>
 
-  <rect width="1280" height="420" rx="24" fill="url(#bg)"/>
-  <rect width="1280" height="420" rx="24" fill="url(#grid)"/>
-  <rect width="1280" height="420" rx="24" fill="url(#glowTeal)"/>
-  <rect width="1280" height="420" rx="24" fill="url(#glowAmber)"/>
+  <g clip-path="url(#frame)">
+    <rect width="1280" height="420" fill="url(#bg)"/>
+    <rect width="1280" height="420" fill="url(#grid)"/>
+    <rect width="1280" height="420" fill="url(#glowTeal)"/>
+    <rect width="1280" height="420" fill="url(#glowAmber)"/>
+    <rect class="sweep" x="0" y="0" width="360" height="420" fill="url(#sweep)"/>
+  </g>
   <rect x="0.5" y="0.5" width="1279" height="419" rx="23.5" stroke="#FFFFFF" stroke-opacity="0.08"/>
 
-  <path d="M0 330C170 292 320 292 500 322C700 355 880 350 1280 262" stroke="#5EEAD4" stroke-opacity="0.12" stroke-width="2"/>
-
-  <!-- Left: identity -->
-  <g transform="translate(84 66)">
-    <g class="rise">
-      <rect width="508" height="36" rx="18" fill="#FFFFFF" fill-opacity="0.08" stroke="#5EEAD4" stroke-opacity="0.3"/>
-      <circle class="pulse" cx="24" cy="18" r="6" fill="#34D399"/>
-      <text x="44" y="23" class="sans" fill="#CCFBF1" font-size="13" letter-spacing="1.6">INFRASTRUCTURE RELIABILITY &amp; SECURITY ENGINEER</text>
-    </g>
-
-    <text x="0" y="118" class="sans rise d1" fill="#F8FAFC" font-size="60" font-weight="700">Sameer Alam</text>
-    <text x="0" y="162" class="sans rise d2" fill="#5EEAD4" font-size="23">Kubernetes &#183; Linux Fleets &#183; Reliability &#183; Security</text>
-    <text x="0" y="204" class="sans rise d3" fill="#CBD5E1" font-size="18">Detect, diagnose, and safely fix production failures.</text>
-
-    <g transform="translate(0 244)" class="rise d4">
-      <rect width="196" height="46" rx="23" fill="url(#chip)"/>
-      <text x="30" y="29" class="sans" fill="#052E2B" font-size="15" font-weight="700">Safe Remediation</text>
-
-      <rect x="212" y="0" width="158" height="46" rx="23" fill="#0B1220" fill-opacity="0.7" stroke="#5EEAD4" stroke-opacity="0.4"/>
-      <text x="240" y="29" class="sans" fill="#CCFBF1" font-size="15" font-weight="600">Observability</text>
-
-      <rect x="386" y="0" width="180" height="46" rx="23" fill="#0B1220" fill-opacity="0.7" stroke="#FBBF24" stroke-opacity="0.4"/>
-      <text x="414" y="29" class="sans" fill="#FEF3C7" font-size="15" font-weight="600">Linux Hardening</text>
-    </g>
+  <!-- Left: mission -->
+  <g class="rise">
+    <rect x="72" y="52" width="420" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.06" stroke="#5EEAD4" stroke-opacity="0.3"/>
+    <circle class="pulse" cx="94" cy="69" r="5.5" fill="#34D399"/>
+    <text x="110" y="74" class="sans" fill="#CCFBF1" font-size="12.5" letter-spacing="1.6">ON CALL · RELIABILITY &amp; SECURITY ENGINEERING</text>
   </g>
 
-  <!-- Right: terminal card -->
+  <g clip-path="url(#typeClip)">
+    <text x="72" y="160" class="sans" fill="#F8FAFC" font-size="52" font-weight="700" letter-spacing="-0.5">Detect. Diagnose.</text>
+    <text x="72" y="222" class="sans" fill="url(#accent)" font-size="52" font-weight="700" letter-spacing="-0.5">Fix it safely.</text>
+  </g>
+
   <g class="rise d2">
-    <rect x="720" y="58" width="480" height="304" rx="20" fill="url(#card)" stroke="#FFFFFF" stroke-opacity="0.12"/>
+    <text x="72" y="268" class="sans" fill="#94A3B8" font-size="22">across</text>
+    <text x="146" y="268" class="sans word" style="animation-delay:0s" fill="#5EEAD4" font-size="22" font-weight="600">Kubernetes clusters</text>
+    <text x="146" y="268" class="sans word" style="animation-delay:3s" fill="#5EEAD4" font-size="22" font-weight="600" opacity="0">Linux fleets · RHEL · Ubuntu · SUSE</text>
+    <text x="146" y="268" class="sans word" style="animation-delay:6s" fill="#5EEAD4" font-size="22" font-weight="600" opacity="0">CI/CD pipelines</text>
+    <text x="146" y="268" class="sans word" style="animation-delay:9s" fill="#5EEAD4" font-size="22" font-weight="600" opacity="0">production — even at 3 a.m.</text>
+  </g>
 
-    <!-- title bar -->
-    <path d="M720 78C720 66.954 728.954 58 740 58H1180C1191.05 58 1200 66.954 1200 78V96H720V78Z" fill="#020617" fill-opacity="0.55"/>
-    <circle cx="746" cy="77" r="6" fill="#F87171"/>
-    <circle cx="768" cy="77" r="6" fill="#FBBF24"/>
-    <circle cx="790" cy="77" r="6" fill="#34D399"/>
-    <text x="960" y="82" text-anchor="middle" class="mono" fill="#94A3B8" font-size="13">sameer@prod: ~/pipeline</text>
+  <g class="rise d3">
+    <text x="72" y="306" class="mono" fill="#64748B" font-size="12" letter-spacing="1">FLEET prod · 36 nodes · agentless health checks</text>
+    <rect class="node" style="animation-delay:0.0s" x="72" y="318" width="18" height="18" rx="4" fill="#34D399"/>
+    <rect class="node" style="animation-delay:0.37s" x="98" y="318" width="18" height="18" rx="4" fill="#34D399"/>
+    <rect class="node" style="animation-delay:0.74s" x="124" y="318" width="18" height="18" rx="4" fill="#34D399"/>
+    <rect class="node" style="animation-delay:1.11s" x="150" y="318" width="18" height="18" rx="4" fill="#34D399"/>
+    <rect class="node" style="animation-delay:1.48s" x="176" y="318" width="18" height="18" rx="4" fill="#34D399"/>
+    <rect class="node" style="animation-delay:1.85s" x="202" y="318" width="18" height="18" rx="4" fill="#34D399"/>
+    <rect class="bad" x="228" y="318" width="18" height="18" rx="4" fill="#34D399" fill-opacity="0.85"/>
+    <rect class="ring" x="224" y="314" width="26" height="26" rx="7" stroke="#F87171" stroke-width="1.5" fill="none"/>
+    <rect class="node" style="animation-delay:2.59s" x="254" y="318" width="18" height="18" rx="4" fill="#34D399"/>
+    <rect class="node" style="animation-delay:2.96s" x="280" y="318" width="18" height="18" rx="4" fill="#34D399"/>
+    <rect class="node" style="animation-delay:0.13s" x="306" y="318" width="18" height="18" rx="4" fill="#34D399"/>
+    <rect class="node" style="animation-delay:0.5s" x="332" y="318" width="18" height="18" rx="4" fill="#34D399"/>
+    <rect class="node" style="animation-delay:0.87s" x="358" y="318" width="18" height="18" rx="4" fill="#34D399"/>
+    <rect class="node" style="animation-delay:1.24s" x="384" y="318" width="18" height="18" rx="4" fill="#34D399"/>
+    <rect class="node" style="animation-delay:1.61s" x="410" y="318" width="18" height="18" rx="4" fill="#34D399"/>
+    <rect class="node" style="animation-delay:1.98s" x="436" y="318" width="18" height="18" rx="4" fill="#34D399"/>
+    <rect class="node" style="animation-delay:2.35s" x="462" y="318" width="18" height="18" rx="4" fill="#34D399"/>
+    <rect class="node" style="animation-delay:2.72s" x="488" y="318" width="18" height="18" rx="4" fill="#34D399"/>
+    <rect class="node" style="animation-delay:3.09s" x="514" y="318" width="18" height="18" rx="4" fill="#34D399"/>
+    <rect class="node" style="animation-delay:1.3s" x="72" y="344" width="18" height="18" rx="4" fill="#34D399"/>
+    <rect class="node" style="animation-delay:1.67s" x="98" y="344" width="18" height="18" rx="4" fill="#34D399"/>
+    <rect class="node" style="animation-delay:2.04s" x="124" y="344" width="18" height="18" rx="4" fill="#34D399"/>
+    <rect class="node" style="animation-delay:2.41s" x="150" y="344" width="18" height="18" rx="4" fill="#34D399"/>
+    <rect class="node" style="animation-delay:2.78s" x="176" y="344" width="18" height="18" rx="4" fill="#34D399"/>
+    <rect class="node" style="animation-delay:3.15s" x="202" y="344" width="18" height="18" rx="4" fill="#34D399"/>
+    <rect class="node" style="animation-delay:0.32s" x="228" y="344" width="18" height="18" rx="4" fill="#34D399"/>
+    <rect class="node" style="animation-delay:0.69s" x="254" y="344" width="18" height="18" rx="4" fill="#34D399"/>
+    <rect class="node" style="animation-delay:1.06s" x="280" y="344" width="18" height="18" rx="4" fill="#34D399"/>
+    <rect class="node" style="animation-delay:1.43s" x="306" y="344" width="18" height="18" rx="4" fill="#34D399"/>
+    <rect class="node" style="animation-delay:1.8s" x="332" y="344" width="18" height="18" rx="4" fill="#34D399"/>
+    <rect class="node" style="animation-delay:2.17s" x="358" y="344" width="18" height="18" rx="4" fill="#34D399"/>
+    <rect class="node" style="animation-delay:2.54s" x="384" y="344" width="18" height="18" rx="4" fill="#34D399"/>
+    <rect class="node" style="animation-delay:2.91s" x="410" y="344" width="18" height="18" rx="4" fill="#34D399"/>
+    <rect class="node" style="animation-delay:0.08s" x="436" y="344" width="18" height="18" rx="4" fill="#34D399"/>
+    <rect class="node" style="animation-delay:0.45s" x="462" y="344" width="18" height="18" rx="4" fill="#34D399"/>
+    <rect class="node" style="animation-delay:0.82s" x="488" y="344" width="18" height="18" rx="4" fill="#34D399"/>
+    <rect class="node" style="animation-delay:1.19s" x="514" y="344" width="18" height="18" rx="4" fill="#34D399"/>
+  </g>
 
-    <!-- terminal lines -->
-    <g class="mono" font-size="15">
-      <text x="752" y="130" fill="#E2E8F0">$ git push origin main</text>
-      <text x="752" y="158" fill="#34D399">&#10003; build &#8212; tests passed</text>
-      <text x="752" y="186" fill="#34D399">&#10003; deploy &#8212; rolling update complete</text>
-      <text x="752" y="214" fill="#5EEAD4">&#9650; uptime 99.99%  &#124;  alerts 0</text>
-      <rect class="cursor" x="752" y="228" width="10" height="17" fill="#5EEAD4"/>
+  <!-- Right: on-call terminal -->
+  <g class="rise d1">
+    <rect x="700" y="48" width="508" height="324" rx="18" fill="url(#card)" stroke="#FFFFFF" stroke-opacity="0.12"/>
+    <path d="M700 66C700 56.06 708.06 48 718 48H1190C1199.94 48 1208 56.06 1208 66V86H700V66Z" fill="#020617" fill-opacity="0.6"/>
+    <circle cx="724" cy="67" r="5.5" fill="#F87171"/>
+    <circle cx="744" cy="67" r="5.5" fill="#FBBF24"/>
+    <circle cx="764" cy="67" r="5.5" fill="#34D399"/>
+    <text x="954" y="72" text-anchor="middle" class="mono" fill="#94A3B8" font-size="12.5">oncall@prod: ~/fleet</text>
+    <circle class="pulse" cx="1176" cy="67" r="4" fill="#F87171"/>
+    <text x="1166" y="71" text-anchor="end" class="mono" fill="#F87171" font-size="11" letter-spacing="1">LIVE</text>
+
+    <g class="mono" font-size="14.5">
+      <text x="732" y="124" fill="#E2E8F0" class="l0">$ vitals scan --fleet prod</text>
+      <text x="732" y="151" fill="#FBBF24" class="l1">! node-07  disk 94%  — alert fired</text>
+      <text x="732" y="178" fill="#BAE6FD" class="l2">→ diagnose: log rotation stalled</text>
+      <text x="732" y="205" fill="#99F6E4" class="l3">→ remediate --dry-run   ✓ safe</text>
+      <text x="732" y="232" fill="#5EEAD4" class="l4">→ remediate --apply     ✓ done</text>
+      <text x="732" y="259" fill="#34D399" class="l5">✓ resolved · 36/36 healthy · alerts 0</text>
+      <rect class="cursor" x="732" y="272" width="9" height="15" fill="#5EEAD4"/>
     </g>
 
-    <!-- pipeline stages -->
-    <g transform="translate(752 264)">
-      <rect width="92" height="34" rx="10" fill="#FFFFFF" fill-opacity="0.08" stroke="#5EEAD4" stroke-opacity="0.35"/>
-      <text x="46" y="22" text-anchor="middle" class="sans" fill="#CCFBF1" font-size="13" font-weight="600">Build</text>
-      <path class="flow" d="M96 17H126" stroke="#5EEAD4" stroke-width="2"/>
+    <rect x="732" y="300" width="96" height="32" rx="9" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.12"/>
+    <rect class="s0" x="732" y="300" width="96" height="32" rx="9" fill="#FBBF24" fill-opacity="0.18" stroke="#FBBF24" stroke-width="1.5"/>
+    <text x="780.0" y="321" text-anchor="middle" class="sans" fill="#E2E8F0" font-size="13" font-weight="600">Detect</text>
+    <path class="flow" d="M831 316H845" stroke="#FBBF24" stroke-width="2"/>
+    <rect x="848" y="300" width="96" height="32" rx="9" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.12"/>
+    <rect class="s1" x="848" y="300" width="96" height="32" rx="9" fill="#38BDF8" fill-opacity="0.18" stroke="#38BDF8" stroke-width="1.5"/>
+    <text x="896.0" y="321" text-anchor="middle" class="sans" fill="#E2E8F0" font-size="13" font-weight="600">Diagnose</text>
+    <path class="flow" d="M947 316H961" stroke="#38BDF8" stroke-width="2"/>
+    <rect x="964" y="300" width="96" height="32" rx="9" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.12"/>
+    <rect class="s2" x="964" y="300" width="96" height="32" rx="9" fill="#5EEAD4" fill-opacity="0.18" stroke="#5EEAD4" stroke-width="1.5"/>
+    <text x="1012.0" y="321" text-anchor="middle" class="sans" fill="#E2E8F0" font-size="13" font-weight="600">Remediate</text>
+    <path class="flow" d="M1063 316H1077" stroke="#5EEAD4" stroke-width="2"/>
+    <rect x="1080" y="300" width="96" height="32" rx="9" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.12"/>
+    <rect class="s3" x="1080" y="300" width="96" height="32" rx="9" fill="#34D399" fill-opacity="0.18" stroke="#34D399" stroke-width="1.5"/>
+    <text x="1128.0" y="321" text-anchor="middle" class="sans" fill="#E2E8F0" font-size="13" font-weight="600">Verify</text>
 
-      <rect x="130" width="92" height="34" rx="10" fill="#FFFFFF" fill-opacity="0.08" stroke="#38BDF8" stroke-opacity="0.35"/>
-      <text x="176" y="22" text-anchor="middle" class="sans" fill="#BAE6FD" font-size="13" font-weight="600">Test</text>
-      <path class="flow" d="M226 17H256" stroke="#38BDF8" stroke-width="2"/>
-
-      <rect x="260" width="92" height="34" rx="10" fill="#FFFFFF" fill-opacity="0.08" stroke="#FBBF24" stroke-opacity="0.35"/>
-      <text x="306" y="22" text-anchor="middle" class="sans" fill="#FEF3C7" font-size="13" font-weight="600">Deploy</text>
-      <path class="flow" d="M356 17H386" stroke="#FBBF24" stroke-width="2"/>
-
-      <rect x="390" width="26" height="34" rx="10" fill="#FFFFFF" fill-opacity="0.08" stroke="#34D399" stroke-opacity="0.35"/>
-      <circle class="pulse" cx="403" cy="17" r="5" fill="#34D399"/>
-    </g>
-
-    <!-- metric sparkline -->
-    <g transform="translate(752 316)">
-      <path d="M0 30H414" stroke="#FFFFFF" stroke-opacity="0.1"/>
-      <path class="draw" d="M0 26C30 6 56 34 86 16C116 -2 140 30 170 14C202 -2 226 28 258 12C288 -2 316 24 346 10C370 0 392 12 414 6" stroke="url(#spark)" stroke-width="3" stroke-linecap="round"/>
+    <path d="M732 361H1176" stroke="#FFFFFF" stroke-opacity="0.08"/>
+    <g clip-path="url(#ekgClip)">
+      <path class="ekg" d="M732 356H790L798 350L806 356H826L834 342L842 362L850 348L858 356H900L908 352L916 356H954 M954 356H1012L1020 350L1028 356H1048L1056 342L1064 362L1072 348L1080 356H1122L1130 352L1138 356H1176 M1176 356H1234L1242 350L1250 356H1270L1278 342L1286 362L1294 348L1302 356H1344L1352 352L1360 356H1398" stroke="#5EEAD4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
     </g>
   </g>
 </svg>
