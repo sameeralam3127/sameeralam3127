@@ -20,11 +20,11 @@
 Checked every 6 hours by a [GitHub Actions workflow](.github/workflows/status.yml).
 
 <!-- STATUS:START -->
-<!-- status-state: {"checked": "2026-12-13 21:28", "up": {"IPMG": true, "Linux Vitals": true}} -->
+<!-- status-state: {"checked": "2026-12-15 13:53", "up": {"IPMG": true, "Linux Vitals": true}} -->
 | Tool | Status | Response ms | Last checked (UTC) |
 | --- | --- | --- | --- |
-| [IPMG](https://sameeralam3127.github.io/ipmg/) | 🟢 Up | 150 | 2026-12-13 21:28 |
-| [Linux Vitals](https://sameeralam3127.github.io/linux-vitals/) | 🟢 Up | 144 | 2026-12-13 21:28 |
+| [IPMG](https://sameeralam3127.github.io/ipmg/) | 🟢 Up | 558 | 2026-12-15 13:53 |
+| [Linux Vitals](https://sameeralam3127.github.io/linux-vitals/) | 🟢 Up | 200 | 2026-12-15 13:53 |
 <!-- STATUS:END -->
 
 ## Upstream contributions
